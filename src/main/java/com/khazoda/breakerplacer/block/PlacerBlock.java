@@ -5,7 +5,6 @@ import com.khazoda.breakerplacer.block.entity.PlacerBlockEntity;
 import com.khazoda.breakerplacer.networking.ParticlePayload;
 import com.khazoda.breakerplacer.registry.RegBlockEntities;
 import com.khazoda.breakerplacer.registry.RegSounds;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
@@ -34,10 +33,8 @@ import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
 public class PlacerBlock extends BaseBlock {
-  public static final MapCodec<PlacerBlock> CODEC = simpleCodec(PlacerBlock::new);
-
   public PlacerBlock(Properties settings) {
-    super(settings.sound(SoundType.STONE).strength(3.5f).pushReaction(PushReaction.NORMAL).instrument(NoteBlockInstrument.BASS).mapColor(MapColor.STONE));
+    super(settings.sound(SoundType.STONE).strength(3.5f).pushReaction(PushReaction.PUSH_PULL).instrument(NoteBlockInstrument.BASS).mapColor(MapColor.STONE));
     this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(TRIGGERED, Boolean.FALSE));
   }
 
@@ -146,11 +143,6 @@ public class PlacerBlock extends BaseBlock {
   @Override
   protected void tick(BlockState state, ServerLevel world, BlockPos pos, RandomSource random) {
     this.activate(world, state, pos);
-  }
-
-  @Override
-  protected MapCodec<? extends PlacerBlock> codec() {
-    return CODEC;
   }
 
   @Nullable

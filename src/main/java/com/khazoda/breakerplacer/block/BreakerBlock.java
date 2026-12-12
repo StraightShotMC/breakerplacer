@@ -48,10 +48,9 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 
 public class BreakerBlock extends BaseBlock {
-  public static final MapCodec<BreakerBlock> CODEC = simpleCodec(BreakerBlock::new);
 
   public BreakerBlock(Properties settings) {
-    super(settings.sound(SoundType.STONE).strength(3.5f).pushReaction(PushReaction.NORMAL).instrument(NoteBlockInstrument.BASS).mapColor(MapColor.STONE));
+    super(settings.sound(SoundType.STONE).strength(3.5f).pushReaction(PushReaction.PUSH_PULL).instrument(NoteBlockInstrument.BASS).mapColor(MapColor.STONE));
     this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(TRIGGERED, Boolean.FALSE));
   }
 
@@ -195,11 +194,6 @@ public class BreakerBlock extends BaseBlock {
   @Override
   protected void tick(BlockState state, ServerLevel world, BlockPos pos, RandomSource random) {
     this.activate(world, state, pos);
-  }
-
-  @Override
-  protected MapCodec<? extends BreakerBlock> codec() {
-    return CODEC;
   }
 
   @Nullable

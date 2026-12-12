@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "breakerplacer:placer"
+        "recipes": "breakerplacer:placer"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

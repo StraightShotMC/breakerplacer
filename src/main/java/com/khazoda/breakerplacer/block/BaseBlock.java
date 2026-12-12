@@ -31,7 +31,7 @@ public abstract class BaseBlock extends BaseEntityBlock {
       Properties.of()
           .sound(SoundType.STONE)
           .strength(3.5f)
-          .pushReaction(PushReaction.NORMAL)
+          .pushReaction(PushReaction.PUSH_PULL)
           .instrument(NoteBlockInstrument.BASS)
           .mapColor(MapColor.STONE);
 
