@@ -20,8 +20,8 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.DirectionalPlaceContext;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
@@ -34,7 +34,7 @@ import org.jetbrains.annotations.Nullable;
 
 public class PlacerBlock extends BaseBlock {
   public PlacerBlock(Properties settings) {
-    super(settings.sound(SoundType.STONE).strength(3.5f).pushReaction(PushReaction.PUSH_PULL).instrument(NoteBlockInstrument.BASS).mapColor(MapColor.STONE));
+    super(settings.sound(BlockSoundSets.STONE).strength(3.5f).pushReaction(PushReaction.PUSH_PULL).instrument(NoteBlockInstrument.BASS).mapColor(MapColor.STONE));
     this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(TRIGGERED, Boolean.FALSE));
   }
 

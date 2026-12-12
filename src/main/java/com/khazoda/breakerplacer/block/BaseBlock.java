@@ -12,6 +12,7 @@ import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -29,7 +30,7 @@ public abstract class BaseBlock extends BaseEntityBlock {
 
   public static final Properties defaultSettings =
       Properties.of()
-          .sound(SoundType.STONE)
+          .sound(BlockSoundSets.STONE)
           .strength(3.5f)
           .pushReaction(PushReaction.PUSH_PULL)
           .instrument(NoteBlockInstrument.BASS)

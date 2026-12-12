@@ -5,6 +5,7 @@ import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.nbt.NbtAccounter;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
@@ -21,7 +22,7 @@ public record ParticlePayload(ParticleOptions particle, BlockPos pos, Vec3 offse
   public static final StreamCodec<RegistryFriendlyByteBuf, ParticlePayload> CODEC = StreamCodec.composite(
       ParticleTypes.STREAM_CODEC, ParticlePayload::particle,
       BlockPos.STREAM_CODEC, ParticlePayload::pos,
-      ByteBufCodecs.fromCodec(Vec3.CODEC), ParticlePayload::offset,
+      ByteBufCodecs.fromCodec(Vec3.CODEC, NbtAccounter::defaultQuota), ParticlePayload::offset,
       ByteBufCodecs.FLOAT, ParticlePayload::spread,
       ByteBufCodecs.BYTE, ParticlePayload::iterations,
       ByteBufCodecs.BYTE, ParticlePayload::particleCount,

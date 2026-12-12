@@ -3,6 +3,7 @@ package com.khazoda.breakerplacer.networking;
 import net.fabricmc.fabric.api.networking.v1.PlayerLookup;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.NbtAccounter;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
@@ -17,7 +18,7 @@ public record BlockBreakParticlePayload(BlockPos pos, BlockState state) implemen
 
   public static final StreamCodec<RegistryFriendlyByteBuf, BlockBreakParticlePayload> CODEC = StreamCodec.composite(
       BlockPos.STREAM_CODEC, BlockBreakParticlePayload::pos,
-      ByteBufCodecs.fromCodec(BlockState.CODEC), BlockBreakParticlePayload::state,
+      ByteBufCodecs.fromCodec(BlockState.CODEC, NbtAccounter::defaultQuota), BlockBreakParticlePayload::state,
       BlockBreakParticlePayload::new);
 
   public static void sendBlockBreakParticlePayloadToClients(ServerLevel world, BlockBreakParticlePayload payload) {

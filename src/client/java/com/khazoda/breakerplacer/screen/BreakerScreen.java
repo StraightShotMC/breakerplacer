@@ -1,9 +1,9 @@
 package com.khazoda.breakerplacer.screen;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.CyclingSlotBackground;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -40,12 +40,12 @@ public class BreakerScreen extends AbstractContainerScreen<BreakerScreenHandler>
   }
 
   @Override
-  public void extractBackground(final GuiGraphicsExtractor graphics, final int mouseX, final int mouseY, final float a) {
-    super.extractBackground(graphics, mouseX, mouseY, a);
+  public void extractBackground(final GuiGraphicsExtractor graphics) {
+    super.extractBackground(graphics);
     int xo = (this.width - this.imageWidth) / 2;
     int yo = (this.height - this.imageHeight) / 2;
-    graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, xo, yo, 0.0F, 0.0F, this.imageWidth, this.imageHeight, 256, 256);
-    this.templateSlotIcon.extractRenderState(this.menu, graphics, a, xo, yo);
+    graphics.blit(GuiPipeline.TEXTURED, TEXTURE, xo, yo, 0.0F, 0.0F, this.imageWidth, this.imageHeight, 256, 256);
+    this.templateSlotIcon.extractRenderState(this.menu, graphics, xo, yo);
   }
 
   @Override
@@ -56,10 +56,10 @@ public class BreakerScreen extends AbstractContainerScreen<BreakerScreenHandler>
 
   private void renderSlotTooltip(GuiGraphicsExtractor context, int mouseX, int mouseY) {
     Optional<Component> optional = Optional.empty();
-    if (this.hoveredSlot != null) {
+    if (this.getHoveredSlot() != null) {
       ItemStack itemStack = this.menu.getSlot(9).getItem();
       if (itemStack.isEmpty()) {
-        if (this.hoveredSlot.index == 9) {
+        if (this.getHoveredSlot().slot().index == 9) {
           optional = Optional.of(TOOL_SLOT_TOOLTIP);
         }
       }

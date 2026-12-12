@@ -33,12 +33,12 @@ public class BreakerScreenHandler extends AbstractContainerMenu {
     // Block Inventory (0-8)
     for (m = 0; m < 3; ++m) {
       for (l = 0; l < 3; ++l) {
-        this.addSlot(new Slot(inventory, l + m * 3, 62 + l * 18, 17 + m * 18));
+        this.addSlot(new Slot(inventory, l + m * 3, 62 + l * 18, 17 + m * 18, Slot.Section.CONTAINER));
       }
     }
 
     // Tool Slot (9)
-    this.addSlot(new Slot(inventory, 9, 26, 35) {
+    this.addSlot(new Slot(inventory, 9, 26, 35, Slot.Section.CONTAINER) {
       @Override
       public boolean mayPlace(ItemStack stack) {
         return stack.has(DataComponents.TOOL);
@@ -48,13 +48,13 @@ public class BreakerScreenHandler extends AbstractContainerMenu {
     // Player Inventory (10-36)
     for (m = 0; m < 3; ++m) {
       for (l = 0; l < 9; ++l) {
-        this.addSlot(new Slot(playerInventory, l + m * 9 + 9, 8 + l * 18, 84 + m * 18));
+        this.addSlot(new Slot(playerInventory, l + m * 9 + 9, 8 + l * 18, 84 + m * 18, Slot.Section.INVENTORY));
       }
     }
 
     // Player Hotbar (37-45)
     for (m = 0; m < 9; ++m) {
-      this.addSlot(new Slot(playerInventory, m, 8 + m * 18, 142));
+      this.addSlot(new Slot(playerInventory, m, 8 + m * 18, 142, Slot.Section.HOTBAR));
     }
   }
 

@@ -7,12 +7,6 @@ import com.khazoda.breakerplacer.networking.BlockBreakParticlePayload;
 import com.khazoda.breakerplacer.networking.ParticlePayload;
 import com.khazoda.breakerplacer.registry.RegBlockEntities;
 import com.khazoda.breakerplacer.registry.RegSounds;
-import com.mojang.serialization.MapCodec;
-import org.jetbrains.annotations.Nullable;
-
-import java.util.Collections;
-import java.util.List;
-import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
@@ -30,8 +24,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.pattern.BlockInWorld;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -46,11 +40,16 @@ import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
+import org.jetbrains.annotations.Nullable;
+
+import java.util.Collections;
+import java.util.List;
+import java.util.Optional;
 
 public class BreakerBlock extends BaseBlock {
 
   public BreakerBlock(Properties settings) {
-    super(settings.sound(SoundType.STONE).strength(3.5f).pushReaction(PushReaction.PUSH_PULL).instrument(NoteBlockInstrument.BASS).mapColor(MapColor.STONE));
+    super(settings.sound(BlockSoundSets.STONE).strength(3.5f).pushReaction(PushReaction.PUSH_PULL).instrument(NoteBlockInstrument.BASS).mapColor(MapColor.STONE));
     this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(TRIGGERED, Boolean.FALSE));
   }
 
@@ -129,7 +128,9 @@ public class BreakerBlock extends BaseBlock {
 
         // Play sounds to clients nearby
         world.playSound(null, targetPos, RegSounds.BREAK, SoundSource.BLOCKS, 0.35f, 1f);
-        world.playSound(null, targetPos, targetBlockState.getSoundType().getBreakSound(), SoundSource.BLOCKS, 0.75f, 1f);
+        targetBlockState.getSounds(world).breakSound().ifPresent(
+                sound -> world.playSound(null, targetPos, sound, SoundSource.BLOCKS, 0.75f, 1f)
+        );
 
         drops.forEach(stack -> {
           be.addToFirstFreeSlot(stack);
